@@ -1,21 +1,31 @@
-# Clase de usuario 
-class Usuario: 
-    def __init__(self, nombre, edad, fecha_nacimiento, email, contraseña): 
-        self.nombre = nombre 
-        self.edad = edad 
-        self.fecha_nacimiento = fecha_nacimiento 
-        self.email = email 
+class Usuario:
+    def __init__(self, id, nombre, edad, fecha_nacimiento, email, contraseña):
+        self.id = id
+        self.nombre = nombre
+        self.edad = edad
+        self.fecha_nacimiento = fecha_nacimiento
+        self.email = email
         self.contraseña = contraseña
-        
-    def ver_perfil(self):
-        print(f"Nombre: {self.nombre} \n Edad: {self.edad} \n Fecha de Nacimiento: {self.fecha_nacimiento} \n Email: {self.email} \n Contraseña: {self.contraseña} \n")
-        
-    def modificar_datos(self, cambios: dict): 
-        for campo, valor in cambios.items(): 
-            if hasattr(self, campo): 
-                setattr(self, campo, valor)
-        print("Datos actualizados correctamente.")
-        
-    
-    
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "nombre": self.nombre,
+            "edad": self.edad,
+            "fecha_nacimiento": self.fecha_nacimiento,
+            "email": self.email,
+            "contraseña": self.contraseña
+        }
+
+    @staticmethod
+    def from_dict(data):
+        return Usuario(
+            data["id"],
+            data["nombre"],
+            data["edad"],
+            data["fecha_nacimiento"],
+            data["email"],
+            data["contraseña"]
+        )
+
     

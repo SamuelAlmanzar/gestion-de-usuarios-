@@ -1,23 +1,10 @@
 [
     {
-        "nombre": "1",
-        "edad": "1",
-        "fecha_nacimiento": "1",
-        "email": "1",
-        "contraseña": "1"
-    },
-    {
-        "nombre": "2",
+        "id": 1,
+        "nombre": "Hencri ",
         "edad": "2",
-        "fecha_nacimiento": "2",
-        "email": "2",
-        "contraseña": "2"
-    },
-    {
-        "nombre": "3",
-        "edad": "3",
-        "fecha_nacimiento": "3",
-        "email": "3",
-        "contraseña": "3"
+        "fecha_nacimiento": "Ayer",
+        "email": "sajkldajf\"",
+        "contraseña": "1234"
     }
 ]

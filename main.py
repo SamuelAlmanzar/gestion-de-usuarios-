@@ -1,39 +1,43 @@
-
-from models.gestorUser import GestorUsuario 
 from models.user import Usuario
+from models.gestorUser import GestorUsuario
 
 gestor = GestorUsuario()
 
+while True:
+    opcion = int(input(
+        "\n1. Agregar usuario\n"
+        "2. Listar usuarios\n"
+        "3. Eliminar usuario\n"
+        "4. Salir\n"
+        "Opción: "
+    ))
 
-while True: 
-    Respuesta_user = int(input("Elija una de las siguientes opciones: \n" 
-                           "1. Agregar usuario \n" 
-                           "2. Listar Usuario\n"
-                           "3. Eliminar usuario \n"))
+    match opcion:
+        case 1:
+            nombre = input("Nombre: ")
+            edad = input("Edad: ")
+            fecha = input("Fecha nacimiento: ")
+            email = input("Email: ")
+            contraseña = input("Contraseña: ")
 
+            usuario = Usuario(
+                id=None,
+                nombre=nombre,
+                edad=edad,
+                fecha_nacimiento=fecha,
+                email=email,
+                contraseña=contraseña
+            )
 
+            gestor.agregar_usuario(usuario)
 
-    match Respuesta_user: 
-        case 1: 
-            nombre = input("Ingrese su nombre: ")
-            edad = input("Ingrese su edad: ")
-            fecha_nacimiento = input("Ingrese su fecha de nacimiento: ")
-            email = input("Ingrese su email: ")
-            contraseña = input("Ingrese su contraseña: ")
-
-            usuario = { 
-                'nombre': nombre,
-                'edad': edad,
-                'fecha_nacimiento': fecha_nacimiento,
-                'email': email,
-                'contraseña': contraseña
-                }
-            gestor.guardar_usuario_json(usuario)
-            
-        case 2: 
+        case 2:
             gestor.listar_usuarios()
-        
+
         case 3:
-            gestor.eliminar_usuario(nombre)
-        case _: 
-            print("nada")
+            id_eliminar = int(input("ID a eliminar: "))
+            gestor.eliminar_usuario(id_eliminar)
+
+        case 4:
+            print("Programa cerrado 🚀")
+            break
